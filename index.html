@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELF OTC Deal Maker</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #ffffff;
+            --accent-color: #00ff88;
+            --secondary-text: #aaaaaa;
+            --input-bg: #2a2a2a;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, #00ff88, #00b8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: var(--secondary-text);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: var(--secondary-text);
+            font-size: 12px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 12px;
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.1);
+        }
+
+        .btn-main {
+            background: linear-gradient(90deg, #00ff88, #00cc6a);
+            color: #000;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn-main:active {
+            transform: scale(0.98);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .stat-box {
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            margin: 0 5px;
+        }
+        .stat-val { font-weight: bold; font-size: 18px; }
+        .stat-label { font-size: 10px; color: var(--secondary-text); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>⚡ ELF OTC Creator</h1>
+        <p class="subtitle">Безопасная сделка через гаранта</p>
+
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="stat-val" style="color: #00ff88">Active</div>
+                <div class="stat-label">STATUS</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">P2P</div>
+                <div class="stat-label">MODE</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">0%</div>
+                <div class="stat-label">FEE</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="form-group">
+                <label>💰 ЦЕНА (STARS)</label>
+                <input type="number" id="price" placeholder="Например: 500" inputmode="numeric">
+            </div>
+
+            <div class="form-group">
+                <label>📦 ЧТО ПРОДАЕТЕ (ОПИСАНИЕ)</label>
+                <input type="text" id="desc" placeholder="Например: 100 USDT, Аккаунт...">
+            </div>
+
+            <div class="form-group">
+                <label>🔗 ССЫЛКА НА NFT / ТОВАР</label>
+                <textarea id="nft" rows="2" placeholder="t.me/nft/..."></textarea>
+            </div>
+
+            <button class="btn-main" onclick="sendData()">СОЗДАТЬ СДЕЛКУ</button>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); 
+
+        if (tg.themeParams) {
+            document.body.style.backgroundColor = tg.themeParams.bg_color;
+            document.body.style.color = tg.themeParams.text_color;
+        }
+
+        function sendData() {
+            const price = document.getElementById('price').value;
+            const desc = document.getElementById('desc').value;
+            const nft = document.getElementById('nft').value;
+
+            if (!price || !desc) {
+                tg.HapticFeedback.notificationOccurred('error');
+                return;
+            }
+
+            const data = {
+                type: 'create_deal',
+                price: price,
+                desc: desc,
+                nft: nft
+            };
+
+            tg.HapticFeedback.notificationOccurred('success');
+            tg.sendData(JSON.stringify(data));
+        }
+    </script>
+</body>
+</html>
